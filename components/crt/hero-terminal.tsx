@@ -65,7 +65,7 @@ export function HeroTerminal() {
           { kind: "ok", text: profile.name },
           { kind: "out", text: profile.title },
           { kind: "out", text: `"${profile.tagline}"` },
-          { kind: "out", text: `📍 ${profile.location} · ${profile.status}` },
+          { kind: "out", text: `📍 ${profile.location}` },
         ])
         break
       case "ls":

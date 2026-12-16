@@ -114,6 +114,7 @@ function RowBody({ project, linked }: { project: Project; linked: boolean }) {
       <h3>{project.title}</h3>
       <div>
         <p>{project.tagline}</p>
+        {project.team && <p className="work-team">with the {project.team} team</p>}
         <TechList items={project.tech.slice(0, 5)} className="work-stack" />
       </div>
       <span className="work-go">{action}</span>

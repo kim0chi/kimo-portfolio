@@ -184,6 +184,7 @@ main { position: relative; z-index: 1; display: grid; gap: clamp(48px, 11vh, 140
 .work-rows h3 { margin: 0; font-size: 20px; font-weight: 640; font-variation-settings: "wdth" 106; }
 .work-rows p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
 .work-stack { margin-top: 8px; }
+.work-rows .work-team { margin-top: 4px; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
 
 /* Tech names with their logos (components/tech/tech-list), in the current text colour */
 .tech-list { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
@@ -213,7 +214,6 @@ svg.lucide.tech-icon { fill: none; stroke: currentColor; }
 .jobs ul li::marker { color: var(--accent-2); }
 .jobs ul.tech-list { max-width: none; margin: 14px 0 0; padding: 0; font-size: 13.5px; line-height: 1.4; }
 .jobs ul.tech-list li { margin: 0; }
-.job-tag { display: inline-block; margin-left: 10px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--muted); vertical-align: 1px; }
 
 /* Recognition */
 .awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }

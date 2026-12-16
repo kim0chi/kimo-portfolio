@@ -8,7 +8,6 @@ export const profile = {
   age: 22,
   tagline: "turning curiosity into code",
   location: "Lapu-Lapu City, Cebu, Philippines",
-  status: "Open to new opportunities",
   email: "illustrisimo.jikimo@gmail.com",
   phone: "09765297831",
   links: {
@@ -26,8 +25,6 @@ export type Experience = {
   location: string
   period: string
   current?: boolean
-  /** an unpaid role, such as a nonprofit board seat */
-  volunteer?: boolean
   bullets: string[]
   tech: string[]
 }
@@ -42,7 +39,7 @@ export const experience: Experience[] = [
     period: "JUL 2026 — PRESENT",
     current: true,
     bullets: [
-      "Develop Seller Investigators, Carbon6's platform that recovers reimbursements Amazon owes FBA sellers, in a Laravel, Vue 3 and MySQL codebase.",
+      "Develop Seller Investigators, Carbon6's platform that recovers reimbursements Amazon owes FBA sellers, with the Carbon6 team, in a Laravel, Vue 3 and MySQL codebase.",
       "Built and extended an internal email-campaign tool for the customer success team: audience targeting, scheduled and batched sending, delivery health checks that recover stalled sends, and outcome reports.",
       "Made the Python and Selenium automation behind the product more dependable.",
       "Fixed data-integrity and access-control issues in background jobs and admin workflows, backed by PHPUnit tests and static analysis in CI.",
@@ -50,14 +47,26 @@ export const experience: Experience[] = [
     tech: ["PHP", "Laravel", "Vue 3", "MySQL", "Redis", "Python", "Selenium", "pytest", "GitHub Actions", "Docker"],
   },
   {
-    role: "Director, Administration & Technology (Board of Directors)",
+    role: "Lead Developer (Contract)",
+    org: "OLTEK Solutions",
+    location: "",
+    period: "MAR 2026 — PRESENT",
+    current: true,
+    bullets: [
+      "Lead development of Manifesto, which turns ocean-freight contract documents into structured, reviewable contract data: rates, lanes, validity windows and surcharges, each traced to its source.",
+      "Designed the system: a Next.js review app, a FastAPI API on PostgreSQL, and a database-backed job queue that feeds the extraction workers.",
+      "Grew it from the prototype that won OLTEK's Data: Logistics Automation Challenge in March 2026.",
+    ],
+    tech: ["Python", "FastAPI", "PostgreSQL", "Next.js", "TypeScript", "LLMs"],
+  },
+  {
+    role: "Freelance Full-Stack Developer",
     org: "SDAHA International",
     location: "Remote",
-    period: "AUG 2026 — PRESENT",
+    period: "JAN 2025 — PRESENT",
     current: true,
-    volunteer: true,
     bullets: [
-      "Lead technology for a Texas 501(c)(3) that helps families in Texas and the Philippines: built and launched sdahacares.org with its online giving campaigns and intake forms.",
+      "Build and run sdahacares.org for a Texas 501(c)(3) that helps families in Texas and the Philippines: online giving campaigns and private intake forms, live since September 2026.",
       "Built a staff portal for request triage, volunteers and campaign updates (in staging), and drafted the organisation's privacy and access policies with the founder.",
     ],
     tech: ["Next.js", "TypeScript", "Cloudflare Workers", "Cloudflare"],
@@ -68,7 +77,7 @@ export const experience: Experience[] = [
     location: "Cebu City",
     period: "NOV 2025 — APR 2026",
     bullets: [
-      "Built and maintained LessonPlannerPH, a production web app for AI-assisted lesson planning, using Next.js, TypeScript, and modern UI libraries.",
+      "Built and maintained Lesson Planner, a production web app for AI-assisted lesson planning, using Next.js, TypeScript, and modern UI libraries.",
       "Shipped UI improvements, v2 product features, admin tooling, performance optimizations, and backend logic changes from design and engineering specs.",
       "Applied company standards for code structure, naming, security, and deployment workflows.",
       "Worked in real-world production codebases with collaborative development and code reviews.",
@@ -186,6 +195,8 @@ export type Project = {
   award?: string
   /** Lifecycle status badge, e.g. "production" for actively-productionized work. */
   status?: string
+  /** client or employer work: shown as "with the <team> team" */
+  team?: string
 }
 
 export const projects: Project[] = [
@@ -200,6 +211,26 @@ export const projects: Project[] = [
     featured: true,
     status: "production",
     githubUrl: "https://github.com/kim0chi",
+  },
+  {
+    id: "seller-investigators",
+    title: "Seller Investigators",
+    tagline: "Recovers the reimbursements Amazon owes FBA sellers",
+    description:
+      "Carbon6's service that investigates, files and manages Amazon FBA reimbursement cases for sellers. I work on it with the Carbon6 team: a Laravel, Vue 3 and MySQL platform with Python and Selenium automation.",
+    tech: ["Laravel", "Vue 3", "MySQL", "Python", "Selenium"],
+    liveUrl: "https://sellerinvestigators.com",
+    team: "Carbon6",
+  },
+  {
+    id: "lesson-planner",
+    title: "Lesson Planner",
+    tagline: "AI lesson plans, DLLs, presentations and quizzes for teachers",
+    description:
+      "A production web app that makes curriculum-aligned lesson plans, DLLs, presentations and quizzes. I built UI improvements, v2 features, admin tooling and performance work with the Symph team.",
+    tech: ["Next.js", "TypeScript", "React"],
+    liveUrl: "https://www.lessonplanner.org/v2",
+    team: "Symph",
   },
   {
     id: "sdaha",

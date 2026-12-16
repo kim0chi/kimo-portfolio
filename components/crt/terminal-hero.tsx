@@ -55,10 +55,6 @@ export function TerminalHero() {
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5" /> {profile.location}
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-primary box-glow animate-pulse" />
-                  {profile.status}
-                </span>
               </div>
 
               <div className="mt-5 flex flex-wrap justify-center md:justify-start gap-2">

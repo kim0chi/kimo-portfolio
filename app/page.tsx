@@ -86,7 +86,7 @@ export default function Portfolio() {
                 <span>{firstNames}</span> <span>{lastName}</span>
               </h1>
               <p className="hero-lede hero-after" style={step(1)}>{sentence(profile.tagline)}.</p>
-              <p className="hero-facts hero-after" style={step(2)}>{profile.location} · {profile.status}</p>
+              <p className="hero-facts hero-after" style={step(2)}>{profile.location}</p>
               <div className="hero-actions hero-after" style={step(3)}>
                 <a className="button" href="#work">See my work</a>
                 <a className="button button-ghost" href={profile.resume} download>Download CV</a>
@@ -130,7 +130,6 @@ export default function Portfolio() {
                   <p className="job-org">
                     {job.org}
                     {job.location && <span> · {job.location}</span>}
-                    {job.volunteer && <span className="job-tag">Volunteer</span>}
                   </p>
                   {/* current roles get their full story; earlier ones the two lines that matter most */}
                   <ul>{job.bullets.slice(0, job.current ? 4 : 2).map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
@@ -200,7 +199,7 @@ export default function Portfolio() {
 
         <GlassPanel as="section" reveal className="section contact" id="contact" aria-labelledby="contact-heading">
           <h2 id="contact-heading" className="display">Let&apos;s talk</h2>
-          <p>{profile.status}. Email is the quickest way to reach me.</p>
+          <p>Email is the quickest way to reach me.</p>
           <a className="contact-mail" href={"mailto:" + profile.email}>{profile.email}</a>
           <div className="contact-links">
             <a href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
