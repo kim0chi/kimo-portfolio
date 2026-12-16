@@ -15,7 +15,8 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/gio-illustrisimo-aa9a42133/",
     site: "https://k1m0.dev",
   },
-  resume: "/Benedict Gio Illustrisimo CV.pdf",
+  /** app/cv/route.ts: the PDF in assets/, dated with the current month */
+  resume: "/cv",
 }
 
 export type Experience = {
@@ -29,11 +30,11 @@ export type Experience = {
   tech: string[]
 }
 
-// Current roles first, then internships, then earlier work.
+// Current roles first, then the most recently finished, then earlier work.
 // The Evotech entry describes client work at a public level only: no seller data, internal systems or figures.
 export const experience: Experience[] = [
   {
-    role: "Junior Full-Stack Developer",
+    role: "Full-Stack Developer",
     org: "Evotech Software Solutions Inc.",
     location: "Cebu IT Park, Cebu City",
     period: "JUL 2026 — PRESENT",
@@ -47,9 +48,9 @@ export const experience: Experience[] = [
     tech: ["PHP", "Laravel", "Vue 3", "MySQL", "Redis", "Python", "Selenium", "pytest", "GitHub Actions", "Docker"],
   },
   {
-    role: "Lead Developer (Contract)",
+    role: "Lead Developer",
     org: "OLTEK Solutions",
-    location: "",
+    location: "Independent contract",
     period: "MAR 2026 — PRESENT",
     current: true,
     bullets: [
@@ -63,10 +64,9 @@ export const experience: Experience[] = [
     role: "Freelance Full-Stack Developer",
     org: "SDAHA International",
     location: "Remote",
-    period: "JAN 2025 — PRESENT",
-    current: true,
+    period: "JAN 2025 — DEC 2026",
     bullets: [
-      "Build and run sdahacares.org for a Texas 501(c)(3) that helps families in Texas and the Philippines: online giving campaigns and private intake forms, live since September 2026.",
+      "Built and ran sdahacares.org for a Texas 501(c)(3) that helps families in Texas and the Philippines: online giving campaigns and private intake forms, live since September 2026.",
       "Built a staff portal for request triage, volunteers and campaign updates (in staging), and drafted the organisation's privacy and access policies with the founder.",
     ],
     tech: ["Next.js", "TypeScript", "Cloudflare Workers", "Cloudflare"],
@@ -219,6 +219,7 @@ export const projects: Project[] = [
     description:
       "Carbon6's service that investigates, files and manages Amazon FBA reimbursement cases for sellers. I work on it with the Carbon6 team: a Laravel, Vue 3 and MySQL platform with Python and Selenium automation.",
     tech: ["Laravel", "Vue 3", "MySQL", "Python", "Selenium"],
+    image: "/seller-investigators-logo.svg",
     liveUrl: "https://sellerinvestigators.com",
     team: "Carbon6",
   },
@@ -229,6 +230,7 @@ export const projects: Project[] = [
     description:
       "A production web app that makes curriculum-aligned lesson plans, DLLs, presentations and quizzes. I built UI improvements, v2 features, admin tooling and performance work with the Symph team.",
     tech: ["Next.js", "TypeScript", "React"],
+    image: "/lesson-planner-logo.svg",
     liveUrl: "https://www.lessonplanner.org/v2",
     team: "Symph",
   },
@@ -239,6 +241,7 @@ export const projects: Project[] = [
     description:
       "The website and operations platform for a Texas 501(c)(3) that helps families in Texas and the Philippines. The public site runs donation campaigns and private intake forms for assistance, volunteers and nominations, and has been live since September 2026. A staff portal behind Cloudflare Access handles request triage, a volunteer pipeline and campaign updates through a Workers and D1 API (in staging).",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Vitest"],
+    image: "/sdaha-logo.webp",
     liveUrl: "https://sdahacares.org",
     status: "live",
   },
@@ -258,6 +261,7 @@ export const projects: Project[] = [
     description:
       "An AI agent that automates document triage, preprocessing, layout analysis, component identification, classification, and structured content extraction — built on LangGraph, RAG, and vector embeddings with contextual understanding and document versioning.",
     tech: ["LangGraph", "RAG", "Vector Embeddings", "LLMs", "Python"],
+    image: "/dex-logo.svg",
     featured: true,
     status: "production",
     githubUrl: "https://github.com/kim0chi",
@@ -293,15 +297,6 @@ export const projects: Project[] = [
     tech: ["ASP.NET Core", "C#", "Razor Pages", "PostgreSQL", "Azure"],
     image: "/CampusFlow.webp",
     // no link for now: the Azure demo is down and the repo is private
-  },
-  {
-    id: "bisaya-sentiment",
-    title: "Bisaya Sentiment Analysis",
-    tagline: "Cebuano NLP classifier",
-    description:
-      "A sentiment-analysis model for the Cebuano (Bisaya) language: scraped and gathered 20,000+ local news articles, preprocessed the text, and trained a classifier to detect positive and negative sentiment.",
-    tech: ["Python", "NLP", "Machine Learning", "Web Scraping"],
-    githubUrl: "https://github.com/kim0chi",
   },
 ]
 

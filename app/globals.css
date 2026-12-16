@@ -255,8 +255,10 @@ svg.lucide.tech-icon { fill: none; stroke: currentColor; }
 .pond-canvas { opacity: 0; transition: opacity 1.4s ease; image-rendering: pixelated; }
 .pond-canvas-live { opacity: 1; }
 .pond-haze { position: absolute; inset: 0; opacity: 0; background: radial-gradient(120% 90% at 50% 40%, #f7f5ef, #e7ece8 60%, #d9e2e0); }
-.pond-toggle { position: fixed; z-index: 30; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid rgb(16 32 31 / .13); border-radius: 999px; background: rgb(246 244 238 / .9); color: #10201f; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-.pond-toggle:hover { background: #fffefa; }
+.pond-toggle { position: fixed; z-index: 30; right: 16px; bottom: 16px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgb(246 244 238 / .5); color: #10201f; cursor: pointer; transition: background .3s; }
+.pond-toggle::after { content: ""; position: absolute; inset: -4px; } /* 44px to tap */
+.pond-toggle svg { fill: currentColor; stroke-width: 1; }
+.pond-toggle:is(:hover, :focus-visible) { background: rgb(246 244 238 / .92); }
 
 /* ---------- Painting switcher: one round swatch per painting, bottom-left ---------- */
 .painting-switcher { position: fixed; z-index: 30; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px; padding: 7px 14px 7px 7px; border-radius: 999px; --a1: .5; --a2: .42; transition: opacity .8s ease; }
@@ -340,8 +342,5 @@ html:is(.intro-pending, .intro-on):not(.intro-title) .hero-content { opacity: .0
 }
 @media (max-width: 560px) {
   main { width: calc(100% - 24px); }
-  /* room for the painting swatches: the pause button keeps only its icon */
-  .pond-toggle { padding: 9px; }
-  .pond-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .site-footer { width: calc(100% - 24px); margin-bottom: 76px; }
 }

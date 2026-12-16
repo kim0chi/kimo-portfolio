@@ -249,9 +249,14 @@ export function PondBackground() {
       )}
       {caption && <p className="intro-caption" aria-hidden="true">{caption}</p>}
       {live && !introRunning && (
-        <button type="button" className="pond-toggle" onClick={togglePaused}>
+        <button
+          type="button"
+          className="pond-toggle"
+          aria-label={paused ? "Play background" : "Pause background"}
+          title={paused ? "Play background" : "Pause background"}
+          onClick={togglePaused}
+        >
           {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-          <span className="pond-toggle-label">{paused ? "Play background" : "Pause background"}</span>
         </button>
       )}
     </>
